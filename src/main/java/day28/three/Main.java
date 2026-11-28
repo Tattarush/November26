@@ -3,20 +3,28 @@ package day28.three;
 public class Main {
     public static void main(String[] args) {
 
-        Test test = new Test();
+        First first = new First();
+        Second second = new Second();
+        Impl ob;
 
-        test.setStart(100);
+
+        ob = first;
+        ob.setStart(100);
         for (int i = 0; i < 5; i++) {
-            System.out.println(test.getNext());
+            System.out.println(ob.getNext());
         }
-        test.reset();
+        System.out.println("меняем объект");
 
-        System.out.println(test.getNext());
+        ob = second;
+
+        for (int i = 0; i < 5; i++) {
+            System.out.println(ob.getNext());
+        }
     }
 }
 
 
-class Test implements Impl {
+class First implements Impl {
 
    int start = 0;
    int val = 0;
@@ -32,6 +40,31 @@ class Test implements Impl {
     public int getNext() {
 
         return val += 2;
+    }
+
+    @Override
+    public void reset() {
+        start = 0;
+        val = 0;
+    }
+}
+
+class Second implements Impl {
+
+    int start = 0;
+    int val = 0;
+
+
+    @Override
+    public void setStart(int x) {
+        start = x;
+        val = x;
+    }
+
+    @Override
+    public int getNext() {
+
+        return val += 4;
     }
 
     @Override
